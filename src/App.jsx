@@ -300,7 +300,6 @@ export default function App() {
           background: rgba(223, 255, 0, 0.02);
         }
         
-        /* FIX BUG OPTIONS DROPDOWN MENYATU DENGAN BACKGROUND PUTIH */
         select option {
           background-color: var(--surface);
           color: var(--text-main);
@@ -456,29 +455,64 @@ export default function App() {
                   <span>TOTAL NODES: {scenes.length}</span>
                 </div>
 
-                {/* Macro Auto-Fill */}
-                <div className="p-6 md:px-8 border-b border-[var(--border)] bg-[var(--surface)] stagger-load" style={{animationDelay: '300ms'}}>
-                  <div className="flex flex-col md:flex-row gap-0 border border-[var(--border)]">
-                    <div className="bg-[var(--border)] text-white text-xs font-bold px-3 py-3 flex items-center shrink-0">
-                      MACRO GEN
+                {/* --- DIPERBAIKI: MACRO AUTO-FILL LEBIH LUAS & TERSUSUN --- */}
+                <div className="p-6 md:p-8 border-b border-[var(--border)] bg-[#0d0d0d] stagger-load" style={{animationDelay: '300ms'}}>
+                  <div className="mb-4 flex items-center gap-2">
+                     <span className="w-2 h-2 bg-[var(--accent)] animate-pulse rounded-none"></span>
+                     <span className="text-[10px] font-bold tracking-widest text-[var(--accent)]">AI_AUTO_STORYBOARD_ROUTINE</span>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    {/* Baris 1: Subject Input (Penuh) */}
+                    <div className="md:col-span-12">
+                      <input 
+                        type="text" 
+                        value={autoSubject} 
+                        onChange={(e) => setAutoSubject(e.target.value)} 
+                        placeholder="INPUT SUBJECT (e.g. Sneaker, Energy Drink)" 
+                        className="w-full p-4 text-sm bg-[var(--bg)] border border-[var(--border)] text-white focus:border-[var(--accent)]" 
+                      />
                     </div>
-                    <input type="text" value={autoSubject} onChange={(e) => setAutoSubject(e.target.value)} placeholder="INPUT SUBJECT (e.g. Sneaker)" className="flex-1 p-3 text-sm border-none bg-transparent text-white" />
-                    <select value={autoTemplate} onChange={(e) => setAutoTemplate(e.target.value)} className="w-full md:w-40 border-y-0 border-l border-r-0 md:border-x border-[var(--border)] p-3 text-xs bg-transparent text-center font-bold text-white uppercase">
-                      <option value="promo" className="bg-[#111] text-white">TEMPLATE PROMO</option>
-                      <option value="logo" className="bg-[#111] text-white">TEMPLATE LOGO</option>
-                      <option value="cyberpunk" className="bg-[#111] text-white">TEMPLATE CYBER</option>
-                      <option value="cinematic" className="bg-[#111] text-white">TEMPLATE CINEMATIC</option>
-                      <option value="explainer" className="bg-[#111] text-white">TEMPLATE EXPLAINER</option>
-                      <option value="abstract" className="bg-[#111] text-white">TEMPLATE ABSTRACT</option>
-                      <option value="typography" className="bg-[#111] text-white">TEMPLATE KINETIC TYPO</option>
-                      <option value="glitch" className="bg-[#111] text-white">TEMPLATE GLITCH</option>
-                    </select>
-                    <input type="number" value={autoSceneCount} onChange={(e) => setAutoSceneCount(e.target.value)} className="w-16 p-3 text-sm border-none bg-transparent text-center font-bold border-r border-[var(--border)] text-white" title="Scene Count" />
-                    <button onClick={handleAutoFill} className="btn-brutal btn-primary px-6 py-3 text-xs shrink-0 border-none">
-                      EXECUTE
-                    </button>
+                    
+                    {/* Baris 2: Template, Scene Count, Button */}
+                    <div className="md:col-span-6">
+                      <select 
+                        value={autoTemplate} 
+                        onChange={(e) => setAutoTemplate(e.target.value)} 
+                        className="w-full p-4 text-sm font-bold bg-[var(--bg)] border border-[var(--border)] text-white uppercase"
+                      >
+                        <option value="promo" className="bg-[#111] text-white">TEMPLATE PROMO</option>
+                        <option value="logo" className="bg-[#111] text-white">TEMPLATE LOGO</option>
+                        <option value="cyberpunk" className="bg-[#111] text-white">TEMPLATE CYBER</option>
+                        <option value="cinematic" className="bg-[#111] text-white">TEMPLATE CINEMATIC</option>
+                        <option value="explainer" className="bg-[#111] text-white">TEMPLATE EXPLAINER</option>
+                        <option value="abstract" className="bg-[#111] text-white">TEMPLATE ABSTRACT</option>
+                        <option value="typography" className="bg-[#111] text-white">TEMPLATE KINETIC TYPO</option>
+                        <option value="glitch" className="bg-[#111] text-white">TEMPLATE GLITCH</option>
+                      </select>
+                    </div>
+                    
+                    <div className="md:col-span-2 relative">
+                      <input 
+                        type="number" 
+                        value={autoSceneCount} 
+                        onChange={(e) => setAutoSceneCount(e.target.value)} 
+                        className="w-full p-4 text-sm bg-[var(--bg)] border border-[var(--border)] text-center font-bold text-white pr-8" 
+                        title="Scene Count" 
+                      />
+                    </div>
+
+                    <div className="md:col-span-4">
+                      <button 
+                        onClick={handleAutoFill} 
+                        className="btn-brutal btn-primary w-full h-full py-3 text-sm flex items-center justify-center gap-2"
+                      >
+                        EXECUTE
+                      </button>
+                    </div>
                   </div>
                 </div>
+                {/* ----------------------------------------------------- */}
 
                 {/* Timeline Nodes */}
                 <div className="flex-1 p-6 md:p-8 space-y-4 overflow-y-auto max-h-[500px]">
@@ -506,8 +540,8 @@ export default function App() {
                   ))}
                   
                   <div className="flex gap-4 ml-[3.25rem] mt-4">
-                    <button onClick={handleAddScene} className="btn-brutal w-full py-3 text-xs text-white hover:text-[var(--accent)] border-dashed">
-                      + ADD NODE
+                    <button onClick={handleAddScene} className="btn-brutal w-full py-3 text-xs text-[var(--text-muted)] border-dashed hover:text-[var(--text-main)] hover:border-[var(--text-main)]">
+                      + ADD_NODE
                     </button>
                   </div>
                 </div>
