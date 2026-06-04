@@ -1,0 +1,29 @@
+:root {
+  --bg: #050505;
+  --surface: #111111;
+  --border: #333333;
+  --border-hover: #555555;
+  --text-main: #E5E5E5;
+  --text-muted: #666666;
+  --accent: #DFFF00; /* Acid Yellow */
+  --danger: #FF3366;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
